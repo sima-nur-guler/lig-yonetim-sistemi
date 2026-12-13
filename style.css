@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-stadium: #f3f6f4;
+    --surface-white: #ffffff;
+    --surface-soft: #f8faf9;
+    --border-line: #e2e8e4;
+    --turf-dark: #0d261f;
+    --turf-mid: #164235;
+    --turf-accent: #15803d;
+    --turf-tint: #e8f5ee;
+    --gold-trophy: #d4af37;
+    --gold-tint: #fef9e7;
+    --rose-card: #e11d48;
+    --rose-tint: #ffe4e8;
+    --text-main: #111c18;
+    --text-muted: #5e6e68;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    background-color: var(--bg-stadium) !important;
+    background-image:
+        radial-gradient(at 0% 0%, rgba(21, 128, 61, 0.06) 0px, transparent 45%),
+        radial-gradient(at 100% 100%, rgba(212, 175, 55, 0.07) 0px, transparent 45%) !important;
+    background-attachment: fixed !important;
+    color: var(--text-main) !important;
+    min-height: 100vh;
+}
+
+.studio-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Yüzen Kapsül Üst Menü */
+.floating-nav-wrap {
+    padding: 1rem 1.25rem 0.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.custom-navbar {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-line) !important;
+    border-radius: 999px !important;
+    padding: 0.6rem 1.35rem !important;
+    box-shadow: 0 8px 28px rgba(13, 38, 31, 0.06) !important;
+}
+
+.custom-navbar .navbar-brand {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 1.32rem !important;
+    font-weight: 800 !important;
+    color: var(--turf-dark) !important;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+}
+
+.brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16a34a, #d4af37);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    display: inline-block;
+}
+
+.custom-navbar .nav-link {
+    color: var(--text-muted) !important;
+    border-radius: 999px !important;
+    padding: 0.44rem 1rem !important;
+    margin: 0 2px;
+    font-size: 0.85rem;
+    font-weight: 600 !important;
+    transition: all 0.2s ease;
+}
+
+.custom-navbar .nav-link:hover {
+    color: var(--turf-accent) !important;
+    background-color: var(--turf-tint) !important;
+}
+
+.custom-navbar .nav-link.active {
+    background-color: var(--turf-dark) !important;
+    color: #ffffff !important;
+}
+
+/* Stadyum Saha Çizgili Maç Günü Başlığı */
+.editorial-header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0d261f 0%, #153b2f 58%, #1d5241 100%);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 2rem 2.25rem;
+    margin: 0.85rem 0 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    box-shadow: 0 14px 34px rgba(13, 38, 31, 0.15);
+}
+
+/* CSS Futbol Sahası Orta Yuvarlak & Yarı Saha Çizgisi */
+.editorial-header::before {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.editorial-header::after {
+    content: "";
+    position: absolute;
+    right: calc(6% + 94px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.editorial-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+.editorial-eyebrow {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.18);
+    color: #f3d266;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.65rem;
+}
+
+.editorial-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.editorial-subtitle {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+    margin: 0.45rem 0 0;
+}
+
+.editorial-header .form-label {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.editorial-header .form-select {
+    background-color: rgba(255, 255, 255, 0.14) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #ffffff !important;
+}
+
+.editorial-header .form-select option {
+    color: #111c18;
+    background-color: #ffffff;
+}
+
+.editorial-header .btn-primary {
+    background-color: #22c55e !important;
+    border-color: #22c55e !important;
+    color: #082015 !important;
+    font-weight: 700 !important;
+}
+
+.editorial-header .btn-primary:hover {
+    background-color: #4ade80 !important;
+}
+
+/* Bento İstatistik Kartları */
+.bento-stat {
+    background: var(--surface-white);
+    border: 1px solid var(--border-line);
+    border-radius: 20px;
+    padding: 1.25rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(13, 38, 31, 0.035);
+    transition: transform 0.2s ease;
+}
+
+.bento-stat:hover {
+    transform: translateY(-2px);
+}
+
+.bento-stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.bento-stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--turf-dark);
+    margin-top: 0.2rem;
+}
+
+.bento-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.bento-icon-sage {
+    background-color: var(--turf-tint);
+    color: var(--turf-accent);
+}
+
+.bento-icon-blush {
+    background-color: var(--gold-tint);
+    color: #b48a1e;
+}
+
+/* Kartlar & Stüdyo Çekmecesi */
+.card {
+    background-color: var(--surface-white) !important;
+    border: 1px solid var(--border-line) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 6px 24px rgba(13, 38, 31, 0.04) !important;
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-line) !important;
+    padding: 1.05rem 1.45rem !important;
+    background-color: var(--surface-white) !important;
+    color: var(--turf-dark) !important;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+}
+
+.card-header.bg-dark {
+    background-color: var(--turf-dark) !important;
+    color: #ffffff !important;
+}
+
+.studio-drawer {
+    background: var(--surface-white);
+    border: 1.5px solid #bfe3cd;
+    border-radius: 22px;
+    padding: 1.6rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 12px 32px rgba(21, 128, 61, 0.08);
+}
+
+/* Butonlar */
+.btn {
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s ease !important;
+}
+
+.btn-primary {
+    background-color: var(--turf-accent) !important;
+    border: 1px solid var(--turf-accent) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--turf-mid) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.22) !important;
+}
+
+.btn-soft {
+    background-color: var(--turf-tint) !important;
+    color: var(--turf-accent) !important;
+    border: 1px solid #c6e6d3 !important;
+}
+
+.btn-soft:hover {
+    background-color: var(--turf-accent) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-danger {
+    border: 1px solid #fecdd3 !important;
+    color: var(--rose-card) !important;
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--rose-tint) !important;
+}
+
+.btn-outline-secondary {
+    border: 1px solid var(--border-line) !important;
+    color: var(--text-muted) !important;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--turf-tint) !important;
+    color: var(--turf-accent) !important;
+}
+
+/* Form Elemanları */
+.form-label {
+    color: var(--text-muted) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+    border-radius: 12px !important;
+    border: 1px solid var(--border-line) !important;
+    background-color: var(--surface-soft) !important;
+    color: var(--text-main) !important;
+    font-size: 0.88rem !important;
+    padding: 0.52rem 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--turf-accent) !important;
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12) !important;
+    background-color: #ffffff !important;
+}
+
+/* Maç Günü Skor Kartları */
+.match-card {
+    background: var(--surface-white);
+    border: 1px solid var(--border-line);
+    border-top: 3px solid var(--turf-accent);
+    border-radius: 20px;
+    padding: 1.35rem 1.5rem;
+    height: 100%;
+    transition: all 0.22s ease;
+    box-shadow: 0 4px 18px rgba(13, 38, 31, 0.03);
+}
+
+.match-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(13, 38, 31, 0.08);
+}
+
+.team-monogram {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0d261f, #1b4d3e);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+    box-shadow: 0 4px 10px rgba(13, 38, 31, 0.15);
+}
+
+.team-monogram.away {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #f8fafc;
+}
+
+.score-input {
+    width: 54px !important;
+    height: 46px;
+    text-align: center;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 1.15rem !important;
+    background-color: var(--turf-tint) !important;
+    color: var(--turf-dark) !important;
+    border: 1.5px solid #b5dec6 !important;
+    border-radius: 14px !important;
+    padding: 0 !important;
+}
+
+.score-pill {
+    background-color: var(--turf-dark);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    padding: 0.38rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    letter-spacing: 1.5px;
+    display: inline-block;
+}
+
+/* Tablolar & Form Noktaları */
+.table {
+    color: var(--text-main) !important;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0;
+}
+
+.table thead.table-dark th {
+    background-color: #f4f7f5 !important;
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--border-line) !important;
+    border-top: none !important;
+    font-weight: 700 !important;
+    font-size: 0.73rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.95rem 1rem;
+}
+
+.table tbody td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid #edf2ef !important;
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover > * {
+    --bs-table-bg-state: var(--turf-tint) !important;
+}
+
+.leader-row {
+    border-left: 4px solid var(--gold-trophy) !important;
+    background-color: rgba(254, 249, 231, 0.35);
+}
+
+.form-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.form-w { background: #dcfce7; color: #15803d; }
+.form-d { background: #fef3c7; color: #b45309; }
+.form-l { background: #ffe4e6; color: #be123c; }
+
+/* Rozetler & Uyarılar */
+.badge.bg-primary {
+    background-color: var(--turf-tint) !important;
+    color: var(--turf-accent) !important;
+    border: 1px solid #c3e6d1;
+    font-weight: 700;
+    padding: 0.42em 0.85em;
+    border-radius: 999px;
+}
+
+.badge.bg-success {
+    background-color: var(--gold-tint) !important;
+    color: #9a7416 !important;
+    border: 1px solid #f2dfa4;
+    font-weight: 700;
+    padding: 0.42em 0.85em;
+    border-radius: 999px;
+}
+
+.badge.bg-secondary {
+    background-color: #eef2f0 !important;
+    color: var(--text-muted) !important;
+    border-radius: 999px;
+}
+
+.text-primary {
+    color: var(--turf-accent) !important;
+}
+
+.alert {
+    border-radius: 16px !important;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background-color: var(--turf-tint) !important;
+    color: var(--turf-dark) !important;
+    border: 1px solid #bce2cb !important;
+}
+
+.alert-danger {
+    background-color: var(--rose-tint) !important;
+    color: #9f1239 !important;
+    border: 1px solid #fecdd3 !important;
+}
+
+.alert-info {
+    background-color: var(--gold-tint) !important;
+    color: #7c5e10 !important;
+    border: 1px solid #f3e2aa !important;
+}
+
+.designer-footer {
+    text-align: center;
+    padding: 2.25rem 0 1.75rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
